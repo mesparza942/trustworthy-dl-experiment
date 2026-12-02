@@ -1,0 +1,18 @@
+# Notebook runtime dependencies (originally run on Google Colab).
+# Observed: torch 2.14.1+cu130, torchvision 0.29.1+cu130.
+# Retain the working CUDA-compatible pair supplied by Colab; do not force a
+# different build. Other package versions were not recorded in the original run.
+# google.colab is supplied by Colab, not installed from this file.
+torch
+torchvision
+numpy
+pandas
+scipy
+scikit-learn
+scikit-image
+Pillow
+opencv-python-headless
+huggingface-hub
+matplotlib
+ipywidgets
+ipython

@@ -1,0 +1,5 @@
+model,seed,best_epoch,validation_accuracy_pct,test_accuracy_pct
+MobileNetV3-Small,43,3,93.64,93.3
+ResNet-18,43,3,94.36,93.71
+MobileNetV3-Small,44,3,93.56,93.21
+ResNet-18,44,3,94.36,93.96

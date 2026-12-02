@@ -1,0 +1,14 @@
+[
+  {
+    "model": "MobileNetV3-Small",
+    "checkpoint_epoch": 3,
+    "seed": 42,
+    "test_accuracy": 0.9354
+  },
+  {
+    "model": "ResNet-18",
+    "checkpoint_epoch": 2,
+    "seed": 42,
+    "test_accuracy": 0.9376
+  }
+]

@@ -1,0 +1,3 @@
+model,parameters,parameters_millions,threads,batch_size,image_resolution,median_latency_ms,mean_latency_ms,p95_latency_ms
+MobileNetV3-Small,1528106,1.528,1,1,224,8.720230999870182,12.976077640000767,38.65225380011451
+ResNet-18,11181642,11.182,1,1,224,54.81515099995704,61.44155053999384,82.88759500001103

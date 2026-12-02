@@ -1,0 +1,50 @@
+PASS: 23 evidence file hashes
+PASS: disjoint 45,000/2,500/1,500/1,000 splits
+PASS: 288 metric rows, 216 corrupted rows, 3,456 matched-coverage rows
+PASS: seed-42 pilot results match final values within recorded rounding
+PASS: summary aggregation, clean accuracy and bootstrap point estimates
+
+Clean accuracy (mean, sample SD):
+                    mean    std
+model                          
+MobileNetV3-Small  93.35  0.171
+ResNet-18          93.81  0.132
+
+Corrupted calibration (mean, sample SD):
+                            accuracy_pct        ece_pct           nll       
+                                    mean    std    mean    std   mean    std
+model             condition                                                 
+MobileNetV3-Small C0              72.646  0.564  11.532  0.958  0.919  0.045
+                  C1              72.646  0.564   9.460  1.101  0.869  0.038
+                  C2              72.646  0.564   8.572  1.735  0.844  0.034
+ResNet-18         C0              70.551  0.127  15.311  1.592  1.151  0.049
+                  C1              70.551  0.127  12.767  1.635  1.052  0.009
+                  C2              70.551  0.127  11.713  2.128  1.001  0.009
+
+Fixed clean-selected thresholds (mean, sample SD):
+                            coverage_pct        selective_accuracy_pct        incorrect_response_pct       
+                                    mean    std                   mean    std                   mean    std
+model             condition                                                                                
+MobileNetV3-Small C0              89.555  2.089                 75.767  0.624                 19.968  1.143
+                  C1              89.066  3.016                 75.906  0.775                 19.609  1.739
+                  C2              88.135  3.622                 76.185  0.948                 19.047  2.144
+ResNet-18         C0              92.018  3.366                 73.080  0.601                 23.737  2.624
+                  C1              91.784  2.999                 73.185  0.485                 23.556  2.420
+                  C2              90.877  3.075                 73.489  0.549                 23.012  2.504
+
+Matched 50% coverage (mean, sample SD):
+                               mean    std
+model             condition               
+MobileNetV3-Small C0         85.068  0.675
+                  C1         85.081  0.712
+                  C2         85.046  0.724
+ResNet-18         C0         82.571  0.306
+                  C1         82.606  0.308
+                  C2         82.585  0.338
+
+Evidence verification complete. No inference or bootstrap resampling performed.
+
+PASS: All 14 numbered notebook code cells preserved from the latest executed notebook; Python syntax and notebook schema checked.
+PASS: Original Cells 1–13 code and saved outputs match the previous documented archive.
+PASS: Two original Cell 14 PNGs included and hash-checked.
+No model inference was rerun during this documentation update.

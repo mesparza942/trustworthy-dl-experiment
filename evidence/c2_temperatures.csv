@@ -1,0 +1,9 @@
+model,held_out,temperature
+MobileNetV3-Small,gaussian_noise,1.2366472487439146
+ResNet-18,gaussian_noise,1.214531081028641
+MobileNetV3-Small,defocus_blur,1.6155117392261809
+ResNet-18,defocus_blur,1.5919466408545513
+MobileNetV3-Small,brightness,1.6379972529207216
+ResNet-18,brightness,1.6492069372576488
+MobileNetV3-Small,jpeg_compression,1.5818369054370303
+ResNet-18,jpeg_compression,1.5806182170111795
