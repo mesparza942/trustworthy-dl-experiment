@@ -9,6 +9,8 @@ sampling itself (the original per-image logits are not in the archive).
 from pathlib import Path
 import hashlib
 import json
+import subprocess
+import sys
 
 import numpy as np
 import pandas as pd
@@ -155,6 +157,10 @@ def main():
     _, corrupt, clean, risk = load_and_validate_results()
     verify_pilot(corrupt)
     verify_and_print_summaries(corrupt, clean, risk)
+    sys.stdout.flush()
+    subprocess.run(
+        [sys.executable, str(ROOT / "scripts" / "analyze_feedback.py"), "--check"],
+        check=True)
     print("\nEvidence verification complete. No inference or bootstrap resampling performed.")
 
 

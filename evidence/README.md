@@ -34,3 +34,19 @@ The demonstration PNGs were downloaded unchanged from the original Drive output 
 The six original model checkpoints, per-image logits caches, four generated C2 validation image arrays, and raw CIFAR-10/CIFAR-10-C data are not bundled to keep the submission compact and avoid unnecessary image-data redistribution. Per-run metrics and risk CSVs are omitted because the same rows are present in the combined final CSVs. The missing artifacts can be regenerated from the notebook and, for an exact replay of the historical evaluation, retrieved from the original Drive experiment directory if access is available. The verification script does not recompute predictions or resample bootstrap intervals without those logits. It verifies the archived interval point estimates against aggregate metrics.
 
 The archived result values should be used for the final paper; the pilot files are supporting evidence rather than the final three-seed results.
+
+## New derived analyses
+
+`derived/` contains 14 explicitly labeled new CSV analyses and source-hash
+provenance, generated only from the unchanged two combined final CSVs. These
+are not original notebook outputs. Its separate SHA-256 manifest covers the
+generated files; this directory's original manifest is unchanged. The main
+verifier now checks both original evidence and reproducibility of the new
+tables. See [aggregation rules and inventory](derived/README.md).
+
+The two demo PNGs missing from the initial Git checkout were restored from the
+local original submission package only after both matched their pre-existing
+SHA-256 entries. No original CSV, figure or hash was regenerated. Actual Drive
+logits availability, the limited two-file payload inspection and practical
+publication steps are documented in [the logits release guide](../docs/LOGITS_RELEASE.md).
+The private caches are not a public release.

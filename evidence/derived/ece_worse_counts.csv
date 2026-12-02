@@ -1,0 +1,3 @@
+model,cases,c2_worse_cases,c2_better_cases,tied_cases
+MobileNetV3-Small,36,16,20,0
+ResNet-18,36,18,18,0

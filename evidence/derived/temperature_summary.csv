@@ -1,0 +1,11 @@
+model,condition,held_out,temperature_mean,temperature_std
+MobileNetV3-Small,C1,all,1.13316747383,0.00917588985785
+MobileNetV3-Small,C2,brightness,1.55841892827,0.0814052598152
+MobileNetV3-Small,C2,defocus_blur,1.52955020117,0.0901572448204
+MobileNetV3-Small,C2,gaussian_noise,1.26092625625,0.0269349421091
+MobileNetV3-Small,C2,jpeg_compression,1.49874213758,0.0815789646067
+ResNet-18,C1,all,1.16595923619,0.0941423940614
+ResNet-18,C2,brightness,1.75734632615,0.0944907280261
+ResNet-18,C2,defocus_blur,1.69549476015,0.0986658902357
+ResNet-18,C2,gaussian_noise,1.32838478637,0.0988328054442
+ResNet-18,C2,jpeg_compression,1.70797095275,0.114616830993

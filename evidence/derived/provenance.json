@@ -1,0 +1,10 @@
+{
+  "sources_sha256": {
+    "all_seed_metrics.csv": "8f980f01af035a215655dfebaace49891a69521bbafa7cf85d17807fcea346fe",
+    "all_seed_risk_coverage.csv": "68daf9bb101107450d0d6a924a4427ec9c4897dd163a23d080064158995822d5"
+  },
+  "method": "Existing CSV reanalysis only; no retraining, inference, calibration fit or bootstrap resampling.",
+  "aggregation": "Equal settings within seed, then mean/sample SD across seeds 42/43/44. C0/C1 clean fold duplicates removed; C2 clean fold policies averaged within seed.",
+  "differences": "C2 minus C1; positive ECE difference means worse C2 calibration.",
+  "grid_aurc": "Trapezoids of risk (%) against fractional coverage over [0.10,1.00]; pp units; no extrapolation to zero and no normalization by 0.90."
+}

@@ -1,6 +1,6 @@
 # Experiment protocol and reproducibility
 
-This guide documents the actual implementation in `Trustworthy_DL_Experiments.ipynb`. Code cell numbers refer to the 13 executable cells, not the interleaved Markdown descriptions or Jupyter execution counters. All scientific code and saved execution outputs are preserved; the added notebook Markdown explains the existing implementation.
+This guide documents the actual implementation in `Trustworthy_DL_Experiments.ipynb`. Code cell numbers refer to the 14 executable cells, not the interleaved Markdown descriptions or Jupyter execution counters. The scientific computations and saved execution outputs are preserved; Cell 1 now owns the output-path configuration, and later cells require that configuration instead of overriding it.
 
 ## 1. Data and separation of experimental roles
 
@@ -105,7 +105,7 @@ Cell 13 computes 1,000 paired bootstrap samples with NumPy RNG seed 2026. Each b
 
 | Code cell | Action | Main output(s) relative to OUT |
 |---|---|---|
-| 1 | Seed random generators, mount Drive, verify GPU | Output path and runtime info |
+| 1 | Single OUT configuration; seed random generators, mount Drive, report CPU/GPU | Output path and runtime info; rerun after runtime reset |
 | 2 | Download CIFAR-10; stratified data split | `dataset_splits.npz` |
 | 3 | Fine-tune MobileNetV3-Small, seed 42 | `mobilenetv3_small_baseline.pt` |
 | 4 | Fine-tune ResNet-18, seed 42 | `resnet18_baseline.pt` |
@@ -123,9 +123,9 @@ Cell 13 computes 1,000 paired bootstrap samples with NumPy RNG seed 2026. Each b
 
 ### Resuming a Colab runtime
 
-- Drive output files persist; `/content/data` and `/content/CIFAR-10-C` are temporary. Rerun Cells 1–2 before Cells 3–5 if the Python environment resets, but avoid overwriting completed checkpoints unnecessarily. Cell 6 is restartable and recreates its required imports and data. Cells 7–8 share variables and helper functions from Cells 6–7; run those cells in order in the same session.
-- Cells 9–13 include independent environment setup but require the upstream saved artifacts. Cell 12 needs all six checkpoints, `dataset_splits.npz`, and the four `c2_validation/holdout_*.npz` files; it reuses seed-42 test logits when available. Cell 13 needs the final logits and metric CSVs as well as seed-42 C0/C1/C2 CSVs for its consistency check.
-- Cell 14 is independently executable once the seed-42 checkpoint, `cifar10c_data/gaussian_noise.npy` (or the runtime copy), `final_experiments/all_seed_metrics.csv`, and `final_experiments/logits/mobilenetv3_small_seed42_{clean_test,gaussian_noise_s5}.pt` are available. It may download CIFAR-10 if needed. It requires no retraining. The static PNGs provide a backup if interactive widgets cannot be restored.
+- Set `OUT` only in Cell 1. Run Cell 1 after every runtime restart or reconnect that clears Python variables, including before resuming Cells 6 or 9–14. It mounts Drive and works on CPU for analysis/demo use; training Cells 3–4/11 and evaluation Cell 12 require GPU. Drive output files persist; `/content/data` and `/content/CIFAR-10-C` are temporary. Rerun Cells 1–2 before Cells 3–5 after a reset, but avoid overwriting completed checkpoints unnecessarily. Cell 6 recreates its imports and data after Cell 1. Cells 7–8 share helpers from Cells 6–7; run those in order in one session. Cell 7 uses only `OUT/dataset_splits.npz`, with no fallback to a different project folder.
+- After Cell 1 configuration, Cells 9–13 restore their remaining environment independently but require the upstream saved artifacts. Cell 12 needs all six checkpoints, `dataset_splits.npz`, and the four `c2_validation/holdout_*.npz` files; it reuses seed-42 test logits when available. Cell 13 needs the final logits and metric CSVs as well as seed-42 C0/C1/C2 CSVs for its consistency check.
+- After Cell 1 configuration, Cell 14 is executable once the seed-42 checkpoint, `cifar10c_data/gaussian_noise.npy` (or the runtime copy), `final_experiments/all_seed_metrics.csv`, and `final_experiments/logits/mobilenetv3_small_seed42_{clean_test,gaussian_noise_s5}.pt` are available. It may download CIFAR-10 if needed. It requires no retraining. The static PNGs provide a backup if interactive widgets cannot be restored.
 - Some cells skip completed results based on existing files or rows. For a fresh run, use a fresh `OUT`; do not seed it with archived results CSVs unless deliberately restoring the original run. Never mix different training checkpoints with a pre-existing logits cache. If restarting a particular checkpoint evaluation after changing its inputs, remove the stale corresponding metrics, risk CSVs and logits before rerunning (preserve originals first).
 - If the original Drive folder is available, its cached artifacts can be used for exact historical reanalysis instead of training again. Copy the relevant artifacts with their original directory structure. Do not needlessly rerun expensive training for inspection of saved outputs.
 
@@ -151,3 +151,22 @@ Cell 14 restores the trained MobileNetV3-Small checkpoint (seed 42) and fitted t
 ## 9. Limitations, contribution and interpretation
 
 This is an empirical comparison of established architectures and calibration/abstention methods, not a claim of a novel calibration algorithm. Synthetic image degradation is a proxy for possible real-world visual-assistance conditions. No VizWiz experiment, real-world usability evaluation, energy benchmark, or smartphone deployment was conducted. The held-out-corruption setup tests generalization to a specified unseen corruption, but does not provide a method for knowing the corruption at inference time or choosing a universal deployable C2 temperature. The findings are bounded by the two architectures, fixed data split, three training seeds, selected corruptions and shared Colab hardware. The original study was completed as an individual course research project.
+
+## 10. Reviewer-feedback reanalysis
+
+Run `python scripts/analyze_feedback.py` to derive the new tables from the
+unchanged `all_seed_metrics.csv` and `all_seed_risk_coverage.csv`, or append
+`--check` to compare existing derived tables without rewriting them. No GPU,
+training, model inference or bootstrap resampling is involved. See
+[`evidence/derived/README.md`](../evidence/derived/README.md) for the complete
+14-file inventory, exact fold aggregation, macro-rate denominators, and the
+10–100% coverage domain of grid-trapezoid AURC in percentage-point units.
+The original evidence manifest remains unchanged; derived CSVs and provenance
+have their own manifest. The main verifier checks both sets.
+
+These tables expose corruption/severity/seed heterogeneity, fitted temperatures,
+clean fixed-threshold test failures and Gaussian-noise abstention failures.
+Neither the matched-size calibration control nor seed ensembling was run; both
+remain future work. The logits release instructions in this directory document
+available caches and the steps for reproducing bootstrap results without
+retraining.

@@ -41,10 +41,14 @@ MobileNetV3-Small C0         85.068  0.675
 ResNet-18         C0         82.571  0.306
                   C1         82.606  0.308
                   C2         82.585  0.338
+PASS: 14 derived CSVs reproduce from the original evidence; provenance and hashes match
 
 Evidence verification complete. No inference or bootstrap resampling performed.
 
-PASS: All 14 numbered notebook code cells preserved from the latest executed notebook; Python syntax and notebook schema checked.
-PASS: Original Cells 1–13 code and saved outputs match the previous documented archive.
-PASS: Two original Cell 14 PNGs included and hash-checked.
-No model inference was rerun during this documentation update.
+Additional revision checks completed:
+- All 14 numbered code cells parse; every saved output and execution counter is unchanged.
+- Exactly one OUT assignment; all 13 later cells require Cell 1 configuration.
+- Cell 1 CPU configuration path exercised with mocked framework/Drive modules; no training or inference.
+- Independent standard-library checks reproduce the 16/36 and 18/36 worse-case counts, MobileNet seed-42 reversal and partial-grid AURC values.
+- The two restored original demo PNGs match the existing original manifest.
+- Verifier rejection tested with an altered derived CSV in a temporary copy; error details remain visible.
